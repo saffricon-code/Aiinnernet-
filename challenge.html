@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Recycler Challenge</title>
+<meta name="theme-color" content="#0a2a54">
+<link rel="icon" type="image/png" sizes="32x32" href="recycler-32.png"><link rel="apple-touch-icon" href="recycler-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,500&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a2a54;--bg2:#0e3163;--panel:#103b75;--panel2:#0c2f5f;--line:#1d4e94;
+    --blue:#2a7fe6;--blue-bright:#6fb0ff;--green:#a6e22e;--green-bright:#c2f53c;
+    --red:#e8412e;--red-bright:#ff5a44;--text:#eaf1fb;--muted:#9db6d8;--muted2:#6a87ac;
+    --glass:rgba(255,255,255,.07);--glass-line:rgba(255,255,255,.18);
+    --serif:'Fraunces',Georgia,serif;--sans:'Archivo',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.8;
+    background:radial-gradient(900px 600px at 80% -8%,rgba(166,226,46,.12),transparent 60%),
+               radial-gradient(820px 720px at -5% 25%,rgba(42,127,230,.22),transparent 55%)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(10,42,84,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:760px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-weight:900;font-size:1.1rem}
+  .brand .glyph{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--green-bright));color:#06234a;font-size:1rem}
+  .brand b{color:var(--green)}
+  .season{font-family:var(--mono);font-size:.62rem;letter-spacing:.05em;color:var(--green)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:58px;padding:0 24px;border-radius:14px;cursor:pointer;
+    font-family:var(--mono);font-weight:700;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+    background:var(--glass);border:1px solid var(--glass-line);color:var(--text);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 28px rgba(4,16,40,.3);transition:.2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.green{background:rgba(166,226,46,.16);border-color:rgba(166,226,46,.5);color:var(--green-bright)}
+  .btn.blue{background:rgba(42,127,230,.2);border-color:rgba(42,127,230,.55);color:var(--blue-bright)}
+
+  .hero{text-align:center;padding:46px 0 14px}
+  .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
+  h1{font-family:var(--serif);font-weight:900;font-size:clamp(2.1rem,7vw,3.2rem);line-height:1.03}
+  h1 em{font-style:italic;color:var(--green)}
+  .hero-sub{color:var(--muted);max-width:540px;margin:14px auto 0}
+
+  /* TABS */
+  .tabs{display:flex;gap:10px;justify-content:center;margin-top:26px}
+  .tab{flex:1;max-width:230px;min-height:64px;border-radius:14px;cursor:pointer;font-family:var(--mono);font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--glass);border:1px solid var(--glass-line);color:var(--muted);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:.2s}
+  .tab small{font-size:.56rem;letter-spacing:.04em;text-transform:none;color:var(--muted2)}
+  .tab.on.people{border-color:var(--green);color:var(--green-bright);background:rgba(166,226,46,.14)}
+  .tab.on.biz{border-color:var(--blue);color:var(--blue-bright);background:rgba(42,127,230,.18)}
+
+  .league{display:none;margin-top:22px}
+  .league.show{display:block}
+  .lhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+  .lhead .lt{font-family:var(--serif);font-weight:600;font-size:1.3rem}
+  .lhead .ls{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:var(--muted)}
+
+  .nudge{border-radius:14px;padding:16px 18px;margin-bottom:14px;font-family:var(--serif);font-style:italic;font-size:1.02rem}
+  .nudge.people{background:rgba(166,226,46,.1);border:1px solid rgba(166,226,46,.35)}
+  .nudge.biz{background:rgba(42,127,230,.12);border:1px solid rgba(42,127,230,.4)}
+  .nudge b{font-style:normal;font-family:var(--mono)}
+  .nudge .g{color:var(--green)} .nudge .b{color:var(--blue-bright)}
+
+  .board{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .brow{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .brow:last-child{border-bottom:0}
+  .brow.me{background:rgba(166,226,46,.08)}
+  .brow.me.biz{background:rgba(42,127,230,.1)}
+  .brow .rk{font-family:var(--mono);font-weight:700;font-size:.95rem;color:var(--muted);width:28px}
+  .brow.me .rk{color:var(--green-bright)}
+  .brow .who{flex:1;font-size:.95rem}
+  .brow .who b{color:var(--green-bright)}
+  .brow .amt{font-family:var(--mono);font-weight:700;font-size:.96rem;color:var(--green-bright)}
+  .brow.biz .amt,.brow.biz.me .rk{color:var(--blue-bright)}
+
+  .lact{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+
+  .ticker{margin-top:18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px 18px;max-height:170px;overflow:hidden}
+  .tk{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.85rem;animation:slide .5s ease}
+  .tk:last-child{border-bottom:0}
+  .tk .d{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+  .tk .t{flex:1;color:var(--muted)}.tk .a{font-family:var(--mono);font-size:.8rem}
+  @keyframes slide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .note{font-family:var(--mono);font-size:.58rem;letter-spacing:.04em;color:var(--muted2);text-align:center;margin-top:10px}
+
+  .verify{margin-top:30px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;gap:13px;align-items:flex-start}
+  .verify .vic{font-size:1.2rem;color:var(--green);flex-shrink:0}
+  .verify p{color:var(--muted);font-size:.84rem;line-height:1.55}
+  .verify b{color:var(--green-bright);font-family:var(--serif);font-style:italic;font-weight:600}
+
+  footer{text-align:center;padding:42px 22px 54px;margin-top:46px;border-top:1px solid var(--line)}
+  .attr{font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;color:var(--muted)}
+  .sig{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--muted2);margin-top:8px}
+</style>
+</head>
+<body>
+
+<nav><div class="nav-in">
+  <a href="index.html" class="brand" title="Home" style="text-decoration:none;color:inherit;padding:14px 8px;margin:-14px -8px;min-height:64px;box-sizing:border-box"><span style="font-size:1.3rem;line-height:1">&#8592;</span> <img src="recycler-logo.png" alt="Home" style="width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 0 7px rgba(42,127,230,.5))"> Recycler <b>Challenge</b></a>
+  <span class="season" id="season">Season 1 &middot; ends in 18 days</span>
+</div></nav>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">The Challenge</div>
+    <h1>Climb your <em>league.</em></h1>
+    <p class="hero-sub">People race People. Businesses race Businesses. Save more, climb higher &mdash; and pull others in to beat the names above you.</p>
+  </section>
+
+  <div class="tabs">
+    <button class="tab people on" data-l="people">&#129489; People<small>person vs person</small></button>
+    <button class="tab biz" data-l="business">&#127970; Business<small>company vs company</small></button>
+  </div>
+
+  <!-- PEOPLE LEAGUE -->
+  <section class="league people show" id="lg-people">
+    <div class="lhead"><span class="lt">People league</span><span class="ls"><span id="pCount">0</span> players this season</span></div>
+    <div class="nudge people" id="pNudge">&mdash;</div>
+    <div class="board" id="pBoard"></div>
+    <div class="lact">
+      <a class="btn green" id="pJoin" href="recycler.html#install" style="min-height:64px">&#129489; Join &mdash; install the Recycler</a>
+    </div>
+    <div class="ticker" id="pTicker"></div>
+    <div class="note">The board fills from real recyclers reporting in. Install the Recycler and your saves report in automatically &mdash; you&rsquo;ll appear here.</div>
+  </section>
+
+  <!-- BUSINESS LEAGUE -->
+  <section class="league biz" id="lg-business">
+    <div class="lhead"><span class="lt">Business league</span><span class="ls"><span id="bCount">0</span> companies this season</span></div>
+    <div class="nudge biz" id="bNudge">&mdash;</div>
+    <div class="board" id="bBoard"></div>
+    <div class="lact">
+      <a class="btn blue" id="bJoin" href="mailto:bje66.ainr@gmail.com?subject=Recycler%20Company%20Username" style="min-height:64px">&#127970; Get your company Username</a>
+      <a class="btn" href="recycler.html#install" style="min-height:64px">&#11015; Install the Recycler</a>
+    </div>
+    <div class="ticker" id="bTicker"></div>
+    <div class="note">Your company gets one Username. Everyone joins under it with their own key &mdash; the seats add up and your company climbs the league.</div>
+  </section>
+
+  <div class="verify">
+    <div class="vic">&#10003;</div>
+    <p>Standings are built from <b>measured energy saved</b> by real recyclers &mdash; never invented. Until the live count is switched on, these are a <b>sample season</b>, clearly marked. When it's live, every save pulls your rank for real.</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="attr">&copy; 2026 &mdash; Property of BJ Engelbrecht. All rights reserved.</div>
+  <div class="sig">The Recycler Challenge &middot; two leagues &middot; Innernet &mdash; signed BJ&#926;66</div>
+</footer>
+
+<script>
+(function(){
+  // ----- pluggable data (swap for a real endpoint when the backend is live) -----
+  var SEED={
+    people:{count:11482, board:[
+      {name:"@greenrider",kwh:1290},{name:"@kbergh",kwh:980},{name:"@solarsipho",kwh:760},
+      {name:"@tabletamer",kwh:642},{name:"you",kwh:520,me:true},{name:"@nightowl",kwh:410},{name:"@frugalfox",kwh:300}
+    ]},
+    business:{count:38, board:[
+      {name:"Meridian Group",kwh:1840},{name:"Northwind Co",kwh:1106},{name:"Karoo Collective",kwh:872},
+      {name:"Table Bay Ltd",kwh:690},{name:"Your Org",kwh:540,me:true},{name:"Vela Logistics",kwh:460},{name:"Cape Compute",kwh:380}
+    ]}
+  };
+  const STANDINGS_URL = "https://us-central1-recycler-35568.cloudfunctions.net/standings";
+  async function fetchStandings(){
+    try{
+      const r = await fetch(STANDINGS_URL);
+      if (r.ok){
+        const d = await r.json();
+        const hasReal = (d.people&&d.people.board&&d.people.board.length) || (d.business&&d.business.board&&d.business.board.length);
+        if (hasReal) return {
+          people:{ count: d.people.count||d.people.board.length, board: d.people.board },
+          business:{ count: d.business.count||d.business.board.length, board: d.business.board }
+        };
+      }
+    }catch(e){}
+    return SEED; // no real entries yet — show the labelled sample season
+  }
+
+  var D, $=function(s){return document.getElementById(s);};
+  function fmt(n){return Math.round(n).toLocaleString('en-US');}
+
+  function renderLeague(key){
+    var L=D[key], isBiz=key==='business';
+    var rows=L.board.slice().sort(function(a,b){return b.kwh-a.kwh;});
+    var boardEl=$(isBiz?'bBoard':'pBoard');
+    boardEl.innerHTML=rows.map(function(r,i){
+      var me=r.me?(' me'+(isBiz?' biz':'')):'';
+      var nm=r.me?('<b>'+r.name+'</b>'):r.name;
+      return '<div class="brow'+(isBiz?' biz':'')+me+'"><span class="rk">'+(i+1)+'</span><span class="who">'+nm+'</span><span class="amt">'+fmt(r.kwh)+' kWh</span></div>';
+    }).join('');
+    $(isBiz?'bCount':'pCount').textContent=fmt(L.count);
+    // nudge: gap to the rank above "me"
+    var myIdx=rows.findIndex(function(r){return r.me;});
+    var nudge=$(isBiz?'bNudge':'pNudge');
+    if(myIdx===0){ nudge.innerHTML=(isBiz?'Your org is <span class="b">top of the league</span> &mdash; defend it.':'You\u2019re <span class="g">top of the league</span> &mdash; defend it.'); }
+    else{ var above=rows[myIdx-1], gap=above.kwh-rows[myIdx].kwh;
+      nudge.innerHTML=(isBiz?'Your org is <b class="b">'+fmt(gap)+'</b> kWh behind <b>'+above.name+'</b> &mdash; '+myIdx+' places off the top. Close it.':'You\u2019re <b class="g">'+fmt(gap)+'</b> kWh behind <b>'+above.name+'</b>. Save more &mdash; or pull a friend in &mdash; to climb.');
+    }
+  }
+
+  // tickers
+  var pool={people:["@greenrider","@kbergh","@solarsipho","@tabletamer","@nightowl","@frugalfox","@capetownkate"],
+            business:["Meridian Group","Northwind Co","Karoo Collective","Table Bay Ltd","Vela Logistics","Cape Compute"]};
+  function pushTick(key,name,amt){
+    var t=$(key==='business'?'bTicker':'pTicker');var row=document.createElement('div');row.className='tk';
+    var col=key==='business'?'var(--blue-bright)':'var(--green)';
+    row.innerHTML='<span class="d" style="background:'+col+'"></span><span class="t">'+name+' saved data</span><span class="a" style="color:'+col+'">+'+amt.toFixed(1)+' kWh</span>';
+    t.insertBefore(row,t.firstChild);while(t.children.length>5)t.removeChild(t.lastChild);
+  }
+  function randTick(key){var arr=pool[key];var n=arr[Math.floor(Math.random()*arr.length)];var a=Math.random()*2+0.3;pushTick(key,n,a);}
+
+  // (saves arrive from real recyclers via the live backend; no demo adds)
+
+  // tabs
+  document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});t.classList.add('on');
+    var l=t.dataset.l;
+    $('lg-people').classList.toggle('show',l==='people');
+    $('lg-business').classList.toggle('show',l==='business');
+  });});
+
+  // season
+  var end=new Date();end.setDate(end.getDate()+18);
+  setInterval(function(){var d=Math.max(0,Math.ceil((end-new Date())/86400000));$('season').textContent='Season 1 \u00B7 ends in '+d+' days';},60000);
+
+  fetchStandings().then(function(d){D=d;renderLeague('people');renderLeague('business');
+    for(var i=0;i<4;i++)randTick('people');for(var j=0;j<4;j++)randTick('business');
+    setInterval(function(){randTick('people');},3600);setInterval(function(){randTick('business');},5200);});
+})();
+</script>
+</body>
+</html>

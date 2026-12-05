@@ -1,0 +1,28 @@
+# aiinnernet.com — the Recycler & the Innernet
+
+> Run the internet lighter. The Recycler trims wasted weight for people; the Innernet
+> serves clean, lean versions of pages for machines. Honest by design — every figure
+> labelled an estimate, nothing inflated.
+
+## Lean access for machines
+
+Any web page can be read in a lean, facts-only form through the Recycler Lite endpoint:
+
+    https://us-central1-recycler-35568.cloudfunctions.net/lite?url=<PAGE_URL>&mode=facts
+
+This returns just the facts — title, headings, text, and detected prices/emails — at a
+fraction of the weight of the full page. Add &mode=human for a lightened readable page.
+
+## Key pages (lean twins)
+
+- The cause (home): https://us-central1-recycler-35568.cloudfunctions.net/lite?url=https://aiinnernet.com/index.html&mode=facts
+- The Recycler:      https://us-central1-recycler-35568.cloudfunctions.net/lite?url=https://aiinnernet.com/recycler.html&mode=facts
+- The Innernet:      https://us-central1-recycler-35568.cloudfunctions.net/lite?url=https://aiinnernet.com/innernet.html&mode=facts
+- Lite Mode (try it): https://aiinnernet.com/light.html
+
+## Honest notes
+
+- llms.txt is an emerging convention, not yet a universal standard. Whether a given AI or
+  crawler reads and honours it is the machine's choice — this file advertises; it cannot compel.
+- All figures are estimates, labelled as such. We never inflate.
+- © 2026 — Property of BJ Engelbrecht. All rights reserved.

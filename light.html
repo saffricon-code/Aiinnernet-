@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recycler · Lite Mode — open any page lighter</title>
+  <!-- Machine signpost: a lean, facts-only version of this page for AI & crawlers (advertises; honoring it is the machine's choice) -->
+  <link rel="alternate" type="text/plain" title="Lean version for machines" href="https://us-central1-recycler-35568.cloudfunctions.net/lite?url=https://aiinnernet.com/light.html&mode=facts">
+<link rel="icon" type="image/png" sizes="32x32" href="recycler-32.png">
+<link rel="apple-touch-icon" href="recycler-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a2a54;--panel:#103b75;--panel2:#0c2f5f;--line:#1d4e94;
+    --blue:#2a7fe6;--blue-bright:#6fb0ff;--green:#a6e22e;--green-bright:#c2f53c;--green-deep:#7cb800;
+    --text:#eaf1fb;--muted:#9db6d8;--muted2:#6a87ac;
+    --serif:'Fraunces',Georgia,serif;--sans:'Archivo',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(900px 520px at 50% -10%,rgba(42,127,230,.22),transparent 70%),var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px;width:100%}
+  header{text-align:center;padding:46px 0 6px}
+  .logo{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(42,127,230,.55))}
+  .eyebrow{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--green);margin-top:16px}
+  h1{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,7vw,2.9rem);line-height:1.05;margin:10px 0 0}
+  h1 em{color:var(--green);font-style:italic}
+  .tag{color:var(--muted);margin:14px auto 0;font-size:1.02rem;line-height:1.55;max-width:520px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 38px rgba(4,16,40,.4);margin-top:26px}
+  label.lbl{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px}
+  .field{display:flex;gap:10px;flex-direction:column}
+  input[type=url]{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:13px;color:var(--text);font-family:var(--mono);font-size:1rem;padding:0 16px;height:64px}
+  input[type=url]:focus{outline:none;border-color:var(--blue)}
+  .depth{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:5px;gap:5px}
+  .depth button{flex:1;font-family:var(--mono);font-size:.78rem;border:none;background:transparent;color:var(--muted);padding:0;height:54px;border-radius:9px;cursor:pointer}
+  .depth button.on{background:var(--green);color:#0a2a54;font-weight:700}
+  .depth button.on.ai{background:var(--blue);color:#fff}
+  .go{width:100%;height:66px;border:none;border-radius:14px;background:linear-gradient(180deg,var(--green),var(--green-deep));color:#0a2a54;font-family:var(--sans);font-weight:800;font-size:1.08rem;cursor:pointer;margin-top:4px}
+  .go:focus-visible{outline:2px solid var(--green-bright);outline-offset:2px}
+  .save{width:100%;height:60px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);font-family:var(--mono);font-size:.86rem;cursor:pointer}
+  .save:focus-visible{outline:2px solid var(--green-bright);outline-offset:2px}
+  .srow{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:6px 8px 6px 14px;margin-bottom:10px}
+  .srow a{flex:1;color:var(--text);text-decoration:none;font-family:var(--mono);font-size:.82rem;min-height:52px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .srow a .h{color:var(--green-bright);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .srow a .p{color:var(--muted2);font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .srow .rm{flex:0 0 auto;width:52px;height:52px;border:none;background:transparent;color:var(--muted2);font-size:1.3rem;cursor:pointer;border-radius:9px}
+  .srow .rm:hover{color:#e8665a;background:rgba(232,102,90,.08)}
+  .hint{font-family:var(--mono);font-size:.64rem;color:var(--muted2);margin-top:12px;line-height:1.6}
+  .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .examples a{font-family:var(--mono);font-size:.72rem;color:var(--blue-bright);text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
+  .how{margin-top:28px}
+  .how h2{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center}
+  .steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .step .n{font-family:var(--mono);color:var(--green);font-size:.8rem}
+  .step p{margin:6px 0 0;font-size:.9rem;color:var(--muted);line-height:1.5}
+  .note{background:rgba(245,181,60,.08);border:1px solid #6c5a2e;border-radius:14px;padding:16px;margin-top:22px;color:#e6d6ad;font-size:.84rem;line-height:1.55}
+  .note b{color:#f5b53c}
+  .handoff{border-radius:14px;padding:18px;margin-top:18px;border:1px solid var(--line);background:var(--panel)}
+  .handoff .hi{font-family:var(--serif);font-weight:900;font-size:1.15rem}
+  .handoff p{color:var(--muted);line-height:1.55;margin:8px 0 0;font-size:.92rem}
+  .handoff .hbtn{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;min-height:56px;padding:0 20px;border-radius:12px;background:linear-gradient(180deg,var(--green),var(--green-deep));color:#0a2a54;font-weight:800;text-decoration:none}
+  .bm{margin-top:18px;text-align:center}
+  .bm a{display:inline-block;font-family:var(--mono);font-size:.8rem;color:#0a2a54;background:var(--green-bright);border-radius:10px;padding:12px 16px;text-decoration:none;font-weight:700}
+  .bm p{font-family:var(--mono);font-size:.6rem;color:var(--muted2);margin:8px 0 0}
+  .footer{margin-top:auto;border-top:1px solid var(--line);padding:22px 0;text-align:center}
+  .attr{font-family:var(--mono);font-size:.62rem;color:var(--muted2);line-height:1.7}
+  .attr a{color:var(--blue-bright);text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="index.html" title="Home"><img class="logo" src="recycler-logo.png" alt="Home" onerror="this.style.display='none'"></a>
+      <div class="eyebrow">📱💻 Any device · nothing to install</div>
+      <h1>Open any page <em>lighter.</em></h1>
+      <p class="tag">Paste a link. We hold back the heavy half — autoplay, trackers, decoration — and hand you the page you came for. You download less, so you save your own data and battery. Works on your phone. No download, no sign-up.</p>
+    </header>
+
+    <div class="card">
+      <label class="lbl" for="u">Page link</label>
+      <div class="field">
+        <input id="u" type="url" inputmode="url" placeholder="paste a link, e.g. example.com/article" autocomplete="off">
+        <div class="depth" id="depth" role="tablist" aria-label="Who's reading">
+          <button class="on" data-d="human" role="tab" aria-selected="true">For me · lite</button>
+          <button data-d="ai" role="tab" aria-selected="false">Facts only</button>
+        </div>
+        <button class="go" id="go">♻ Lighten it</button>
+        <button class="save" id="save">★ Save to my lite pages</button>
+      </div>
+      <div class="hint">“For me” keeps the text, headings and the images that matter. “Facts only” strips it to the bare facts — the lean version an AI would read.</div>
+      <div class="examples" id="examples"></div>
+    </div>
+
+    <div class="card" id="mylite">
+      <label class="lbl">★ My lite pages <span style="color:var(--muted2)">— saved on this device, private</span></label>
+      <div id="savedList"></div>
+      <p class="hint" id="savedEmpty">No saved pages yet. Paste a link above and tap <b>★ Save</b> — your regular reads become one-tap lite shortcuts, kept privately on this device.</p>
+      <p class="hint" style="margin-top:12px">📌 <b>Tip:</b> open a saved page, then use your browser’s <b>“Add to Home Screen”</b> to pin it like an app — it’ll open already lightened.</p>
+    </div>
+
+    <div class="how">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><p>You paste a link and tap Lighten.</p></div>
+        <div class="step"><div class="n">2</div><p>We fetch it once and hold back the heavy, decorative, tracking weight.</p></div>
+        <div class="step"><div class="n">3</div><p>You get the page — often a fraction of the data and weight. Each page shows its real saving. One tap to the original.</p></div>
+      </div>
+    </div>
+
+    <div class="bm">
+      <a id="bookmarklet" href="#">♻ Lighten this page</a>
+      <p>Drag this to your bookmarks bar — tap it on any page to open it lighter.</p>
+    </div>
+
+    <div class="handoff" id="handoffDesktop" hidden>
+      <div class="hi">💻 On a computer?</div>
+      <p>Lite mode lightens pages one at a time. The <b>Recycler extension</b> does this <b>automatically, on every page you visit</b> — install it once and contribute without thinking about it.</p>
+      <a class="hbtn" href="recycler.html#install">Get the Recycler extension →</a>
+    </div>
+    <div class="handoff" id="handoffMobile" hidden>
+      <div class="hi">📱 You're on your phone — you're in the right place.</div>
+      <p>Lite mode works right here, no install. The full Recycler extension (the automatic, every-page version) is for desktop &amp; laptop browsers — keep this page handy for your phone.</p>
+    </div>
+
+    <div class="note">
+      <b>Honest about the edges:</b> this works on most ordinary pages. Some sites block lighteners, need a login, or build everything with JavaScript — those won't lighten well, and we'll tell you plainly instead of serving something broken. Figures shown are estimates, never inflated.
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="attr">
+      <a href="index.html">← Back to the Recycler</a><br>
+      © 2026 — Property of BJ Engelbrecht
+    </div>
+  </div>
+
+<script>
+  var LITE="https://us-central1-recycler-35568.cloudfunctions.net/lite";
+  var depth="human";
+  var $=function(id){return document.getElementById(id)};
+  function open(){
+    var v=$('u').value.trim(); if(!v){ $('u').focus(); return; }
+    location.href = LITE+"?url="+encodeURIComponent(v)+"&mode="+(depth==='ai'?'facts':'human');
+  }
+  $('go').addEventListener('click',open);
+  $('u').addEventListener('keydown',function(e){ if(e.key==='Enter') open(); });
+
+  // ---- My lite pages: saved on-device, no login ----
+  var KEY='recycler_lite_pages';
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
+  function store(list){ try{ localStorage.setItem(KEY, JSON.stringify(list)); }catch(e){} }
+  function pretty(u){ try{ var x=new URL(u); return { h:x.hostname.replace(/^www\./,''), p:(x.pathname+x.search).replace(/\/$/,'')||'/' }; }catch(e){ return {h:u,p:''}; } }
+  function render(){
+    var list=load(), box=$('savedList'), empty=$('savedEmpty');
+    box.innerHTML='';
+    empty.style.display = list.length? 'none':'block';
+    list.forEach(function(item,i){
+      var pp=pretty(item.url);
+      var row=document.createElement('div'); row.className='srow';
+      var a=document.createElement('a'); a.href=LITE+'?url='+encodeURIComponent(item.url)+'&mode=human';
+      a.innerHTML='<span class="h">'+pp.h+'</span><span class="p">'+pp.p+'</span>';
+      var rm=document.createElement('button'); rm.className='rm'; rm.textContent='×'; rm.title='Remove';
+      rm.addEventListener('click',function(){ var l=load(); l.splice(i,1); store(l); render(); });
+      row.appendChild(a); row.appendChild(rm); box.appendChild(row);
+    });
+  }
+  function save(){
+    var v=$('u').value.trim(); if(!v){ $('u').focus(); return; }
+    if(!v.includes('://')) v='https://'+v;
+    var list=load();
+    if(list.some(function(x){return x.url===v;})){ flash('Already saved'); return; }
+    list.unshift({url:v, ts:Date.now()}); store(list); render(); flash('Saved ★');
+  }
+  function flash(msg){ var b=$('save'); var t=b.textContent; b.textContent=msg; setTimeout(function(){b.textContent=t;},1100); }
+  $('save').addEventListener('click',save);
+  render();
+  $('depth').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-d]'); if(!b) return;
+    depth=b.dataset.d;
+    [].forEach.call(this.children,function(x){x.classList.remove('on','ai');x.setAttribute('aria-selected','false');});
+    b.classList.add('on'); if(depth==='ai') b.classList.add('ai'); b.setAttribute('aria-selected','true');
+  });
+  // examples
+  var ex=[["BBC article","https://www.bbc.com/news"],["Wikipedia","https://en.wikipedia.org/wiki/Saffron"],["A news site","https://www.theguardian.com"]];
+  $('examples').innerHTML=ex.map(function(e){return '<a href="'+LITE+'?url='+encodeURIComponent(e[1])+'&mode=human">'+e[0]+' →</a>'}).join('');
+  // bookmarklet
+  $('bookmarklet').href="javascript:(function(){location.href='"+LITE+"?url='+encodeURIComponent(location.href)+'&mode=human';})();";
+  // device-aware hand-off (helpful default, never a gate)
+  (function(){
+    var mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints>1 && /Mobi|Tablet/i.test(navigator.userAgent));
+    $(mobile?'handoffMobile':'handoffDesktop').hidden=false;
+  })();
+</script>
+</body>
+</html>
