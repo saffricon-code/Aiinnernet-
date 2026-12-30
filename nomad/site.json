@@ -1,0 +1,34 @@
+{
+ "host": "aiinnernet.com",
+ "name": "Aiinnernet and The Recycler",
+ "code": "AIINNERNET-YZKN-AA7B-1TS0-695E",
+ "words": {
+  "id": "23020564e7a2b908b08f0f9e85d2056f",
+  "key": "nerOI49U1EYnU5vIGLQWe0F53ENT3qxgWLHuuLc8RHA="
+ },
+ "notes": [
+  [
+   "What it is",
+   "A site about running the internet lighter. It has three parts: the Recycler, Lite Mode and the Innernet."
+  ],
+  [
+   "The Recycler",
+   "A free browser extension for desktop and laptop. It quiets idle pings, blocks trackers and rests sleeping tabs, and shows what was saved."
+  ],
+  [
+   "Lite Mode",
+   "Paste a link and get a lighter version of the page. It is meant for any device, with nothing to install. It needs the site’s live service, so it does not run inside this copy."
+  ],
+  [
+   "The Innernet",
+   "For businesses: a clean, current version of the business served to AI. It is being built, and businesses can register interest by email at no cost."
+  ],
+  [
+   "Figures",
+   "The site labels its energy figures as measured or as estimates. The challenge board shows a marked sample season until live counts are on."
+  ]
+ ],
+ "skip": [
+  "popup-shot.png"
+ ]
+}
